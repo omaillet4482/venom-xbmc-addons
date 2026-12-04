@@ -4,6 +4,7 @@
 import base64
 import re
 import xbmc
+#import web_pdb
 
 from resources.lib.comaddon import isMatrix, siteManager
 from resources.lib.gui.gui import cGui
@@ -1488,6 +1489,13 @@ def getUrl(sHtmlContent, url):
         oRequestHandler.request()
         sHosterUrl = oRequestHandler.getRealUrl()
         return sHosterUrl + '|referer=' + referer
+    
+    sPattern = r'"(//[^\"]*index\.m3u8[^\"]*)"'
+    # web_pdb.set_trace();
+    aResult = oParser.parse(sHtmlContent, sPattern)
+    if aResult[0]:
+        link = 'https:' + aResult[1][0]
+        return link + '|referer=' + referer
     
     sPattern = r'"streamurl":"(https.+?\.m3u8)["\']' # pour apl373.me
     aResult = oParser.parse(sHtmlContent, sPattern)

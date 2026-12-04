@@ -221,7 +221,7 @@
             "url": "https://www.les-docus.com/"
         },
         "livetv": {
-            "label": "Live TV",
+            "label": "Live TV",  
             "active": "True",
             "url": "https://livetv.sx/"
         },
